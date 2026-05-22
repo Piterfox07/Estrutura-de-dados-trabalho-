@@ -1,3 +1,5 @@
+#ifndef FILA_ENCADEADA_H
+#define FILA_ENCADEADA_H
 
 template <typename T>
 struct No{
@@ -78,3 +80,6 @@ void liberar(Fila <T> &f){
         delete aux2;
     }
 }
+
+
+#endif

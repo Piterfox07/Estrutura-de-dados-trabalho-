@@ -16,12 +16,19 @@ void stringParaFila(string texto, Fila<char> &f){
 
 void mostrarFila(Fila<char> f){
     char c;
-
+    Fila<char> temp;
+    inicializar(temp);
     while( !vazia(f) ){
         dequeue(f, c);
         cout << c;
+        queue(temp, c);
     }
     cout << endl;
+
+    while( !vazia(temp) ){
+        dequeue(temp, c);
+        queue(f, c);
+    }
 }
 
 int main(){
@@ -34,7 +41,6 @@ int main(){
 
     if (validarExpressao(expressao)){
         stringParaFila(expressao, filaEntrada);
-        mostrarFila(filaEntrada);
         converterNotacao(filaEntrada, filaSaida);
         mostrarFila(filaSaida);
     } else {

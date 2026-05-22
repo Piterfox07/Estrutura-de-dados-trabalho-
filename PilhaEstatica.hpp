@@ -1,3 +1,6 @@
+#ifndef PILHA_ESTATICA_H
+#define PILHA_ESTATICA_H
+
 #ifndef TAM
 #define TAM 50
 #endif
@@ -49,3 +52,5 @@ bool top(Pilha <T> &p, T &valor){
 template <typename T>
 void liberar(Pilha <T> p){
 }
+
+#endif

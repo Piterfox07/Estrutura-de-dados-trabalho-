@@ -1,11 +1,13 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+#include <map>
+#include <cmath>
 #include "PilhaEstatica.hpp"
 //#include "PilhaEncadeada.hpp"
-#include "FilaEstatica.hpp"
+//#include "FilaEstatica.hpp"
 //#include "FilaEncadeada.hpp"
-//#include "FilaCircular.hpp"
+#include "FilaCircular.hpp"
 
 using namespace std;
 
@@ -25,13 +27,9 @@ bool ehFechamento(char c){
 }
 
 int prioridade(char op){
-
     if(op == '^') return 3;
-
     if(op == '*' || op == '/') return 2;
-
     if(op == '+' || op == '-') return 1;
-
     return 0;
 }
 
@@ -43,7 +41,7 @@ bool combina(char abre, char fecha){
 }
 
 bool validarExpressao(string expressao){
-    Pilha <char> validador;
+    Pilha<char> validador;
     inicializar(validador);
 
     bool ultimoFoiOperando = false;
@@ -100,7 +98,7 @@ bool validarExpressao(string expressao){
     }
 
     if(!vazia(validador)){
-        cout << "Erro, existem parênteses, colchetes ou chaves que nao foram fechados" << endl;
+        cout << "Erro, existem parenteses, colchetes ou chaves que nao foram fechados" << endl;
         liberar(validador);
         return false;
     }
@@ -125,24 +123,30 @@ void inserirMultiplicacao(Fila<char> &f){
     char atual, prox;
     inicializar(nova);
 
-    for(int i = f.comeco; i <= f.fim; i++){
-        atual = f.vetor[i];
-
+    while( !vazia(f) ){
+        dequeue(f, atual);
         queue(nova, atual);
 
-        if(i == f.fim) continue;
+        if( !vazia(f) ){
+            dequeue(f, prox);
 
-        prox = f.vetor[i+1];
+            bool cond1 = (isalnum(atual) || atual == ')' || atual == ']' || atual == '}');
+            bool cond2 = (isalnum(prox) || prox == '(' || prox == '[' || prox == '{');
 
-        bool cond1 = (isalnum(atual) || ehFechamento(atual));
-        bool cond2 = (isalnum(prox) || ehAbertura(prox));
-
-        if(cond1 && cond2){
-            queue(nova, '*');
+            if(cond1 && cond2){
+                queue(nova, '*');
+            }
+            queue(nova, prox);
         }
     }
-    f = nova;
+    inicializar(f);
+
+    while( !vazia(nova) ){
+        dequeue(nova, atual);
+        queue(f, atual);
+    }
 }
+
 void converterNotacao(Fila<char> entrada, Fila<char> &saida){
     Pilha<char> operadores;
     inicializar(operadores);
@@ -158,21 +162,19 @@ void converterNotacao(Fila<char> entrada, Fila<char> &saida){
         } else if( ehAbertura(c) ){
             push(operadores, c);
         } else if( ehFechamento(c) ){
-            top(operadores, topoPilha);
-
-            while( !vazia(operadores) && !ehAbertura(topoPilha) ){
+            if(!vazia(operadores)){
+                top(operadores, topoPilha);
+                while( !vazia(operadores) && !ehAbertura(topoPilha) ){
+                    pop(operadores, topoPilha);
+                    queue(saida, topoPilha);
+                    if(!vazia(operadores))
+                        top(operadores, topoPilha);
+                }
                 pop(operadores, topoPilha);
-                queue(saida, topoPilha);
-
-                if(!vazia(operadores))
-                    top(operadores, topoPilha);
             }
-            pop(operadores, topoPilha);
-
         } else if( ehOperador(c) ){
             while( !vazia(operadores) ){
                 top(operadores, topoPilha);
-
                 if( ehOperador(topoPilha) && prioridade(topoPilha) >= prioridade(c) ){
                     pop(operadores, topoPilha);
                     queue(saida, topoPilha);

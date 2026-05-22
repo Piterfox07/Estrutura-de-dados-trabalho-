@@ -1,13 +1,15 @@
+#ifndef PILHA_ENCADEADA_H
+#define PILHA_ENCADEADA_H
 
 template <typename T>
-struct No{
+struct NoP{
     T info;
-    No <T> *eloA, *eloP;
+    NoP <T> *eloA, *eloP;
 };
 
 template <typename T>
 struct Pilha{
-    No <T> *comeco, *fim;
+    NoP <T> *comeco, *fim;
 };
 
 template <typename T>
@@ -28,7 +30,7 @@ bool cheia(Pilha <T> p){
 
 template <typename T>
 bool push(Pilha <T> &p, T valor){
-    No <T> *novo = new No<T>;
+    NoP <T> *novo = new NoP<T>;
 
     if( novo == NULL ) return false;
     novo->info = valor;
@@ -51,7 +53,7 @@ template <typename T>
 bool pop(Pilha <T> &p, T &valor){
     if( vazia(p) ) return false;
 
-    No <T> *aux = p.fim;
+    NoP <T> *aux = p.fim;
     if( aux == NULL ) return false;
     valor = aux->info;
 
@@ -77,11 +79,13 @@ bool top(Pilha <T> &p, T &valor){
 
 template <typename T>
 void liberar(Pilha <T> &p){
-    No <T> *aux = p.comeco;
-    No <T> *aux2;
+    NoP <T> *aux = p.comeco;
+    NoP <T> *aux2;
     while( aux != NULL ){
         aux2 = aux;
         aux = aux->eloP;
         delete aux2;
     }
 }
+
+#endif

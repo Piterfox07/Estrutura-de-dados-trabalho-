@@ -1,3 +1,6 @@
+#ifndef FILA_ESTATICA_H
+#define FILA_ESTATICA_H
+
 #ifndef TAM
 #define TAM 50
 #endif
@@ -43,3 +46,5 @@ bool dequeue(Fila <T> &f, T &valor){
 template <typename T>
 void liberar(Fila <T> f){
 }
+
+#endif
