@@ -119,26 +119,29 @@ bool validarExpressao(string expressao){
 //==================================================================================
 
 void inserirMultiplicacao(Fila<char> &f){
-    Fila<char> nova;
+    if(vazia(f)) return;
+    
     char atual, prox;
+    Fila<char> nova;
     inicializar(nova);
 
+    dequeue(f, atual);
+
     while( !vazia(f) ){
-        dequeue(f, atual);
+        dequeue(f, prox);
         queue(nova, atual);
 
-        if( !vazia(f) ){
-            dequeue(f, prox);
+        bool cond1 = (isalnum(atual) || atual == ')' || atual == ']' || atual == '}');
+        bool cond2 = (isalnum(prox) || prox == '(' || prox == '[' || prox == '{');
 
-            bool cond1 = (isalnum(atual) || atual == ')' || atual == ']' || atual == '}');
-            bool cond2 = (isalnum(prox) || prox == '(' || prox == '[' || prox == '{');
-
-            if(cond1 && cond2){
-                queue(nova, '*');
-            }
-            queue(nova, prox);
+        if(cond1 && cond2){
+            queue(nova, '*');
         }
+
+        atual = prox;
     }
+    queue(nova, atual);
+
     inicializar(f);
 
     while( !vazia(nova) ){
